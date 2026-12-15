@@ -426,6 +426,49 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------------------------------------------------------
+   Our work
+--------------------------------------------------------- */
+.work-feature {
+	display: grid;
+	grid-template-columns: 1.35fr 1fr;
+	gap: 2.5rem;
+	align-items: center;
+	margin-top: 3rem;
+	padding: 1.5rem;
+	border: 1px solid var(--line-on-dark);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.02);
+}
+.work-feature__media {
+	display: block;
+	border-radius: 4px;
+	overflow: hidden;
+	border: 1px solid var(--line-on-dark);
+}
+.work-feature__media img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	transition: transform 0.3s ease;
+}
+.work-feature__media:hover img { transform: scale(1.02); }
+.work-feature__tag {
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--lavender);
+	margin-bottom: 0.75rem;
+}
+.work-feature__title { font-size: 1.6rem; color: #fff; margin-bottom: 0.75rem; }
+.work-feature__text { color: var(--lavender); margin-bottom: 1.75rem; }
+
+@media (max-width: 900px) {
+	.work-feature { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* ---------------------------------------------------------
    Team
 --------------------------------------------------------- */
 .person.card {
