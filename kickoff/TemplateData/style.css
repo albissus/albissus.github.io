@@ -1,5 +1,6 @@
 /* ---------------------------------------------------------
    KickOff WebGL page, styled to match albissus.ca (based on the NeuroViz page)
+   Theme: ROADMAP.md "KickOff page theme". Team and pitch colours: docs/art/STYLE.md
    Tokens and shared components copied from albissus.ca/styles.css
 --------------------------------------------------------- */
 :root {
@@ -310,6 +311,7 @@ img { max-width: 100%; display: block; }
 	transition: opacity 0.4s ease;
 }
 .loader.is-done { opacity: 0; pointer-events: none; }
+.loader[hidden] { display: none; }
 
 .loader__dots { display: inline-flex; gap: 10px; }
 .loader__dots i {
@@ -455,8 +457,11 @@ kbd {
 .site-footer__inner {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 1rem;
 }
+.site-footer a:focus-visible { outline-offset: 2px; }
+.site-footer p a { text-underline-offset: 0.2em; }
 .site-footer p {
 	margin: 0;
 	color: var(--lavender);
@@ -522,7 +527,7 @@ kbd {
 	--cell: 1.5rem;
 	position: absolute;
 	top: 1rem;
-	right: max(2.5rem, calc(50% - var(--stage-width) / 2 + 2.5rem));
+	left: calc(max(0px, 50% - var(--stage-width) / 2) + 1.75rem);
 	width: calc(var(--cell) * 8);
 	height: calc(var(--cell) * 6);
 	border: 1px solid var(--pitch-line);
@@ -542,8 +547,8 @@ kbd {
 	height: calc(var(--cell) * 4);
 	border: 1px solid var(--pitch-line);
 }
-.chalk::before { left: calc(var(--cell) / -2 - 1px); border-right: 0; }
-.chalk::after  { right: calc(var(--cell) / -2 - 1px); border-left: 0; }
+.chalk::before { left: calc(var(--cell) / -2 - 1px); border-right: 0; border-color: var(--home); }
+.chalk::after  { right: calc(var(--cell) / -2 - 1px); border-left: 0; border-color: var(--away); }
 
 .stage .eyebrow { color: var(--gold-on-pitch); }
 .stage .btn--ghost:hover { border-color: var(--gold-on-pitch); color: var(--gold-on-pitch); }
@@ -618,6 +623,22 @@ kbd {
 }
 
 @media (max-width: 720px) {
-	.chalk { --cell: 1rem; right: 1.5rem; opacity: 0.7; }
+	.chalk { --cell: 1.25rem; left: 1.5rem; opacity: 0.7; }
 	.preview-pill { margin: 0.4rem 0 0; }
+}
+
+/* Portrait phones: a tall frame, so the 6 x 8 pitch can use the full width */
+@media (max-width: 720px) and (orientation: portrait) {
+	.frame {
+		aspect-ratio: 9 / 16;
+		width: min(100%, calc((100svh - var(--header-h) - 2rem) * 9 / 16));
+	}
+}
+
+/* Landscape phones: fit the frame to the short screen instead of holding it at 640px wide */
+@media (max-height: 500px) and (orientation: landscape) {
+	.frame {
+		min-width: 0;
+		width: min(100%, calc((100svh - var(--header-h) - 1rem) * 16 / 9));
+	}
 }
