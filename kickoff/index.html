@@ -60,7 +60,7 @@
 					<div>
 						<p class="eyebrow">Web game &nbsp;·&nbsp; Turn-based football</p>
 						<h1 class="stage__title">KickOff <span class="preview-pill">Early preview</span></h1>
-						<p class="stage__lede">This preview shows the board at kickoff. It can't be played yet: the gameplay is in development.</p>
+						<p class="stage__lede">In this preview you can play the gold team's first turn: move its pieces, once each, and make one kick with the ball carrier. A piece where the ball stops takes it. There are no interceptions, saves, goals or turn passing yet, so it can't be played as a match. Once you start aiming you can't move pieces until you have kicked. Reload the page to start again.</p>
 					</div>
 					<div class="stage__actions">
 						<a href="#about" class="btn btn--ghost">How it will play</a>
@@ -83,7 +83,7 @@
 					<div class="banner" id="unity-warning" role="status" aria-live="polite"></div>
 				</div>
 
-				<p class="stage__note" id="mobileNote" hidden>On a phone or tablet, this preview shows the board, but it can't be played yet.</p>
+				<p class="stage__note" id="mobileNote" hidden>On a phone or tablet, tap a gold piece, then a marked square, to move it. Tap the ball carrier twice to aim, then press and release, or hold to power up, to kick it. Only the gold team's first turn can be played.</p>
 			</div>
 		</section>
 
@@ -119,13 +119,15 @@
 				</div>
 
 				<div class="controls">
-					<h3 class="controls__title">Planned controls</h3>
+					<h3 class="controls__title">Controls</h3>
 					<dl class="controls__list">
-						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> a piece, then a square</dt><dd>Move it there</dd></div>
+						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> a piece, then a square</dt><dd>Move it there (in this preview, gold pieces only)</dd></div>
+						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> the ball carrier twice</dt><dd>Start aiming</dd></div>
 						<div><dt><kbd>Press</kbd> as the marker turns</dt><dd>Lock the kick direction</dd></div>
 						<div><dt><kbd>Release</kbd> at once</dt><dd>Short pass, two squares</dd></div>
 						<div><dt><kbd>Hold</kbd>, then release</dt><dd>Charged kick</dd></div>
-						<div><dt><kbd>Finish Turn</kbd></dt><dd>Hand over to your opponent</dd></div>
+						<div><dt>A red cross on the carrier</dt><dd>That kick isn't allowed: it would leave the pitch at once, or reach the blue goal on the first turn. Releasing does nothing and the marker turns again</dd></div>
+						<div><dt><kbd>Finish Turn</kbd></dt><dd>Hand over to your opponent (not yet)</dd></div>
 					</dl>
 				</div>
 			</div>
@@ -136,7 +138,7 @@
 	<footer class="site-footer">
 		<div class="site-footer__inner">
 			<a href="https://albissus.ca/" aria-label="Albissus home"><img class="site-footer__logo" src="TemplateData/albissus-logo.png" alt="Albissus" width="500" height="500" /></a>
-			<p>&copy; <span id="year"></span> Albissus. All rights reserved. &nbsp;·&nbsp; KickOff v0.1 &nbsp;·&nbsp; Fonts: IBM Plex, <a href="TemplateData/IBMPlex-OFL.txt">SIL Open Font License 1.1</a></p>
+			<p>&copy; <span id="year"></span> Albissus. All rights reserved. &nbsp;·&nbsp; KickOff v1.5.0 &nbsp;·&nbsp; Fonts: IBM Plex, <a href="TemplateData/IBMPlex-OFL.txt">SIL Open Font License 1.1</a></p>
 		</div>
 	</footer>
 
@@ -185,16 +187,16 @@
 		}
 
 		var buildUrl = 'Build';
-		var loaderUrl = buildUrl + '/kickoff.loader.js';
+		var loaderUrl = buildUrl + '/6ca1bdcc143c7afa668803e036efd3ab.loader.js';
 		var config = {
 			arguments: [],
-			dataUrl: buildUrl + '/kickoff.data.unityweb',
-			frameworkUrl: buildUrl + '/kickoff.framework.js.unityweb',
-			codeUrl: buildUrl + '/kickoff.wasm.unityweb',
+			dataUrl: buildUrl + '/220f2946282d175d4a6100584d050c82.data.unityweb',
+			frameworkUrl: buildUrl + '/5120fef674ec0658ddb57a71ccdf4c9f.framework.js.unityweb',
+			codeUrl: buildUrl + '/522a06dbf3c6d2cad17d25b651a45c8a.wasm.unityweb',
 			streamingAssetsUrl: 'StreamingAssets',
 			companyName: "Albissus",
 			productName: "KickOff",
-			productVersion: "0.1",
+			productVersion: "1.5.0",
 			showBanner: unityShowBanner,
 		};
 
