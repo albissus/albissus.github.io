@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="theme-color" content="#1c1c1c" />
 	<title>KickOff · Albissus</title>
-	<meta name="description" content="KickOff is a turn-based five-a-side grid football game by Albissus, in development. An early preview runs in your browser." />
+	<meta name="description" content="KickOff is a turn-based five-a-side grid football game by Albissus, in development. Play a two-player match on one screen in your browser." />
 	<link rel="canonical" href="https://albissus.ca/kickoff/" />
 	<link rel="icon" href="TemplateData/favicon.ico" sizes="any" />
 	<link rel="icon" type="image/png" href="TemplateData/albissus-dots.png" />
@@ -59,8 +59,8 @@
 				<div class="stage__head">
 					<div>
 						<p class="eyebrow">Web game &nbsp;·&nbsp; Turn-based football</p>
-						<h1 class="stage__title">KickOff <span class="preview-pill">Early preview</span></h1>
-						<p class="stage__lede">In this preview you can play the gold team's first turn: move its pieces, once each, and make one kick with the ball carrier. A piece where the ball stops takes it. There are no interceptions, saves, goals or turn passing yet, so it can't be played as a match. Once you start aiming you can't move pieces until you have kicked. Reload the page to start again.</p>
+						<h1 class="stage__title">KickOff <span class="preview-pill">Hot-seat</span></h1>
+						<p class="stage__lede">Play a full match for two players on one screen: 40 turns, two halves, taking turns to move your pieces once each and kick with the ball carrier. Tackles, interceptions and saves are settled by a weighted roll on the pieces' stats. Score more goals than the other team. Online play is coming later.</p>
 					</div>
 					<div class="stage__actions">
 						<a href="#about" class="btn btn--ghost">How it will play</a>
@@ -83,7 +83,7 @@
 					<div class="banner" id="unity-warning" role="status" aria-live="polite"></div>
 				</div>
 
-				<p class="stage__note" id="mobileNote" hidden>On a phone or tablet, tap a gold piece, then a marked square, to move it. Tap the ball carrier twice to aim, then press and release, or hold to power up, to kick it. Only the gold team's first turn can be played.</p>
+				<p class="stage__note" id="mobileNote" hidden>On a phone or tablet, tap one of your pieces, then a marked square, to move it. Tap the ball carrier twice to aim, then press and release, or hold to power up, to kick it. Two players share the screen and take turns.</p>
 			</div>
 		</section>
 
@@ -121,13 +121,13 @@
 				<div class="controls">
 					<h3 class="controls__title">Controls</h3>
 					<dl class="controls__list">
-						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> a piece, then a square</dt><dd>Move it there (in this preview, gold pieces only)</dd></div>
+						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> a piece, then a square</dt><dd>Move it there (once per piece each turn)</dd></div>
 						<div><dt><kbd>Click</kbd> or <kbd>Tap</kbd> the ball carrier twice</dt><dd>Start aiming</dd></div>
 						<div><dt><kbd>Press</kbd> as the marker turns</dt><dd>Lock the kick direction</dd></div>
 						<div><dt><kbd>Release</kbd> at once</dt><dd>Short pass, two squares</dd></div>
 						<div><dt><kbd>Hold</kbd>, then release</dt><dd>Charged kick</dd></div>
-						<div><dt>A red cross on the carrier</dt><dd>That kick isn't allowed: it would leave the pitch at once, or reach the blue goal on the first turn. Releasing does nothing and the marker turns again</dd></div>
-						<div><dt><kbd>Finish Turn</kbd></dt><dd>Hand over to your opponent (not yet)</dd></div>
+						<div><dt>A red cross on the carrier</dt><dd>That kick isn't allowed: it would leave the pitch at once, or reach the opposing goal on the first turn after a kickoff. Releasing does nothing and the marker turns again</dd></div>
+						<div><dt><kbd>Finish Turn</kbd></dt><dd>Hand over to your opponent (asks you to confirm first)</dd></div>
 					</dl>
 				</div>
 			</div>
@@ -138,7 +138,7 @@
 	<footer class="site-footer">
 		<div class="site-footer__inner">
 			<a href="https://albissus.ca/" aria-label="Albissus home"><img class="site-footer__logo" src="TemplateData/albissus-logo.png" alt="Albissus" width="500" height="500" /></a>
-			<p>&copy; <span id="year"></span> Albissus. All rights reserved. &nbsp;·&nbsp; KickOff v1.5.0 &nbsp;·&nbsp; Fonts: IBM Plex, <a href="TemplateData/IBMPlex-OFL.txt">SIL Open Font License 1.1</a></p>
+			<p>&copy; <span id="year"></span> Albissus. All rights reserved. &nbsp;·&nbsp; KickOff v0.2.0 &nbsp;·&nbsp; Fonts: IBM Plex, <a href="TemplateData/IBMPlex-OFL.txt">SIL Open Font License 1.1</a></p>
 		</div>
 	</footer>
 
@@ -187,16 +187,16 @@
 		}
 
 		var buildUrl = 'Build';
-		var loaderUrl = buildUrl + '/6ca1bdcc143c7afa668803e036efd3ab.loader.js';
+		var loaderUrl = buildUrl + '/202c8f44071e2241af708cd62483d4d6.loader.js';
 		var config = {
 			arguments: [],
-			dataUrl: buildUrl + '/220f2946282d175d4a6100584d050c82.data.unityweb',
-			frameworkUrl: buildUrl + '/5120fef674ec0658ddb57a71ccdf4c9f.framework.js.unityweb',
-			codeUrl: buildUrl + '/522a06dbf3c6d2cad17d25b651a45c8a.wasm.unityweb',
+			dataUrl: buildUrl + '/fcf5174c7ac31f77f0f1038fd2cdbb37.data.unityweb',
+			frameworkUrl: buildUrl + '/cd62dd6c854e2b3b9265022b37ac965d.framework.js.unityweb',
+			codeUrl: buildUrl + '/c0f4bdf8bc09f1e3334d3b1f61e042a9.wasm.unityweb',
 			streamingAssetsUrl: 'StreamingAssets',
 			companyName: "Albissus",
 			productName: "KickOff",
-			productVersion: "1.5.0",
+			productVersion: "0.2.0",
 			showBanner: unityShowBanner,
 		};
 
